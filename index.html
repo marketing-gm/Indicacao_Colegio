@@ -174,9 +174,7 @@
 
     .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:clamp(2rem,4.5vw,3.5rem);align-items:start}
     .hero-copy{align-self:center}
-    .selo-topo{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border:1px solid rgb(242 176 30 / .4);border-radius:999px;background:rgb(242 176 30 / .1);color:var(--gold-300);font:700 .75rem/1.3 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 20px rgb(242 176 30 / .25)}
-    .selo-topo::before{content:"";width:.5rem;height:.5rem;flex:0 0 auto;border-radius:50%;background:var(--gold)}
-    .hero h1{margin:1.25rem 0 0;color:#fff;font:400 clamp(2.25rem,4.6vw,3.5rem)/1.06 var(--font-title);letter-spacing:.01em}
+    .hero h1{margin:0;color:#fff;font:400 clamp(2.25rem,4.6vw,3.5rem)/1.06 var(--font-title);letter-spacing:.01em}
     .hero h1 .gold{color:var(--gold-300);background:linear-gradient(90deg,var(--gold-300),var(--gold),var(--gold-300));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     .hero p.lead{margin:1.25rem 0 0;max-width:46ch;color:rgb(220 235 255 / .9);font-size:clamp(1rem,2.2vw,1.125rem);line-height:1.7}
     .hero-proof{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
@@ -425,7 +423,6 @@
       <div class="container hero-grid">
 
         <div class="hero-copy">
-          <p class="selo-topo">Programa Indique e Ganhe · 2027</p>
           <h1>Indique uma família.<br /><span class="gold">Ganhe R$&nbsp;300 de&nbsp;desconto.</span></h1>
           <p class="lead">
             A cada novo aluno que se matricular pela sua indicação, você ganha
@@ -434,7 +431,6 @@
 
           <div class="hero-proof">
             <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Pais e responsáveis participam</span>
-            <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Nem precisa ter filho matriculado</span>
             <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Os descontos se somam</span>
           </div>
 
