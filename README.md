@@ -1,12 +1,15 @@
-# Missão Indicação — Colégio CPPEM
+# Indique e Ganhe — Colégio CPPEM
 
 Página do programa de indicação do Colégio. Uma pessoa indica outra, e as duas
 aparecem na **mesma linha** da aba `INDICAÇÕES` da planilha de leads, com
 `COLEGIO` na coluna BU.
 
-Irmã da `indicaçõesCPPEM`: mesma estrutura, mesmas classes e mesmo `script.js`.
-O que muda é o bloco `BU` no `script.js`, o texto dos benefícios e o visual,
-que aqui segue o site novo do Colégio (seção 4).
+Regra de 2027: cada novo aluno com **matrícula efetivada e pagamento
+confirmado** gera **R$ 300 de crédito** para quem indicou, usado só como desconto
+em mensalidades. Pais e responsáveis participam, mesmo sem filho matriculado.
+
+Nasceu como irmã da `indicaçõesCPPEM`: o formulário e o envio continuam os
+mesmos, mas os textos, as seções e o simulador são só desta página.
 
 ```
 index.html     a página inteira (HTML + CSS)
@@ -66,14 +69,14 @@ const BU = {
   nome: "COLEGIO",              // vai junto nos eventos de dataLayer
   whatsapp: "5581997076388",
   whatsappMsg: "...",
-  selo: { ate: 100, prefixo: "R$ ", sufixo: "" }
+  creditoPorMatricula: 300
 };
 ```
 
 ### A chave PIX não existe nesta página
 
-Os benefícios do Colégio são **desconto na mensalidade e fardamento**,
-aplicados pela própria escola. Não existe pagamento em dinheiro, então a chave
+O benefício do Colégio é **desconto na mensalidade**, aplicado pela própria
+escola. Não existe pagamento em dinheiro, então a chave
 nunca teve uso aqui.
 
 Ela foi **removida de vez**, não escondida: saiu do HTML, do CSS e do JS, junto
@@ -87,12 +90,13 @@ bloco `#campo-pix` do `index.html` e a seção `Chave Pix` do `script.js`.
 A coluna `Chave pix indicador` fica vazia nas linhas de BU `COLEGIO`, e isso é
 o esperado.
 
-### O selo animado
+### O simulador
 
-`selo` controla o círculo da faixa "e para quem você indicar". O anel fecha a
-volta inteira enquanto o número sobe até `ate`. No CPPEM é `10` + `%`; aqui é
-`100` com prefixo `R$ `. O valor **não** está no HTML — ele traz só o estado
-inicial, para quem tem animação desligada no sistema.
+Pede a mensalidade e a quantidade de matrículas e mostra o crédito acumulado,
+quantas mensalidades ele cobre, o que sobra e quanto fica a mensalidade
+seguinte. As contas são em centavos. O valor por matrícula vem de
+`creditoPorMatricula`; os textos do `index.html` repetem os R$ 300 e precisam
+mudar junto.
 
 ---
 
@@ -121,14 +125,9 @@ O que veio do site, com o mesmo nome de classe de lá:
 - **Botões em pílula**, o dourado com gradiente e luz (`.btn--gold`).
 - **Formulário**: cartão branco com cabeçalho navy, igual ao da inscrição em
   `/matriculas`.
-- **Faixa dourada** do "para quem você indicar": mesma linguagem da chamada de
-  convênio da página de Parceiros.
 
 Dourado como **texto sobre branco** é sempre `--gold-700`; o `--gold` puro não
 dá leitura em fundo claro.
-
-Os cards de nível continuam escuros mesmo na seção clara: a faísca usa
-`mix-blend-mode:screen`, que some sobre branco.
 
 ---
 
@@ -161,7 +160,7 @@ conferido na confirmação da matrícula.
 ## 6. A seção "O que você está indicando"
 
 Quem indica precisa de duas coisas: saber o que ganha e saber que pode botar a
-cara no fogo. Os níveis resolvem a primeira; esta seção resolve a segunda —
+cara no fogo. O benefício resolve a primeira; esta seção resolve a segunda —
 sem ela a página só fala de prêmio, e indicar escola para um amigo é uma
 decisão de reputação, não de prêmio.
 
@@ -195,11 +194,9 @@ vez de 4/3, para a altura bater com as vizinhas.
 
 ## 7. O que NÃO está na página
 
-O **checklist interno de entrega dos benefícios** (conferir matrícula + nível,
-separar fardamento, registrar entrega, aplicar desconto) ficou de fora de
-propósito: é procedimento da equipe, não informação para quem indica. Colocá-lo
-numa página pública só criaria expectativa sobre um processo que a família não
-controla.
+O **procedimento interno** (conferir duplicidade, validar matrícula e
+pagamento, lançar o crédito e avisar o indicador) ficou de fora, salvo o resumo
+no passo a passo: é rotina da equipe, não informação para quem indica.
 
 ---
 

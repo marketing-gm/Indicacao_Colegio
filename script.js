@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Indicação — Colégio CPPEM
+   Indique e Ganhe — Colégio CPPEM
 
    Grava na aba INDICAÇÕES da planilha de leads, pelo MESMO Apps Script que já
    recebe as LPs de captura e de venda direta. Lá, cada linha tem duas pessoas
@@ -29,10 +29,9 @@ const BU = {
   whatsapp: "5581997076388",
   whatsappMsg: "Oi! Acabei de indicar uma família pelo programa de indicação do Colégio CPPEM.",
 
-  /* O selo animado da faixa "para quem você indicar". No CPPEM é 10%; aqui é
-     R$ 100 de desconto na matrícula. O anel fecha a volta inteira enquanto o
-     número sobe até `ate` — o gesto é de "carregando", não de proporção. */
-  selo: { ate: 100, prefixo: "R$ ", sufixo: "" }
+  /* Crédito, em reais, por matrícula confirmada. Usado pelo simulador; os textos
+     do index.html repetem o valor e precisam mudar junto. */
+  creditoPorMatricula: 300
 };
 
 const SHEET_URL =
@@ -340,109 +339,40 @@ Object.values(campos).forEach((input) => {
 });
 
 /* =========================================================
-   ANIMAÇÕES DE ENTRADA
+   Simulador de desconto
 
-   Tudo aqui é enfeite: se o IntersectionObserver não existir, ou se a pessoa
-   pediu menos movimento no sistema, o conteúdo aparece pronto e no lugar. A
-   página nunca depende disto para funcionar.
+   As contas são feitas em centavos: em reais, o resto da divisão acumula erro
+   de ponto flutuante.
    ========================================================= */
 
-const MENOS_MOVIMENTO =
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function simulador() {
+  const el = (id) => document.getElementById(id);
+  const mensalidade = el("sim_mensalidade");
+  const quantidade = el("sim_qtd");
+  if (!mensalidade || !quantidade) return;
 
-/* Dispara `aoEntrar` uma única vez, quando o elemento aparece na tela.
-   Sem observer disponível, roda na hora — melhor ver sem animação do que não
-   ver. */
-function aoAparecer(elemento, aoEntrar, margem) {
-  if (!elemento) return;
+  const reais = (centavos) =>
+    (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-  if (!("IntersectionObserver" in window)) {
-    aoEntrar();
-    return;
+  function atualizar() {
+    const qtd = Number(quantidade.value);
+    const credito = qtd * BU.creditoPorMatricula * 100;
+    const valor = Math.round(Number(mensalidade.value) * 100);
+    const valido = valor > 0;
+    const sobra = valido ? credito % valor : 0;
+
+    el("sim_qtd_texto").textContent = qtd;
+    el("sim_total").textContent = reais(credito);
+    el("sim_zeradas").textContent = valido ? Math.floor(credito / valor) : "—";
+    el("sim_sobra").textContent = valido ? reais(sobra) : "—";
+    el("sim_proxima").textContent = valido ? reais(valor - sobra) : "—";
   }
 
-  const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-      if (!entrada.isIntersecting) return;
+  mensalidade.addEventListener("input", atualizar);
+  quantidade.addEventListener("input", atualizar);
+  el("sim_menos").addEventListener("click", () => { quantidade.stepDown(); atualizar(); });
+  el("sim_mais").addEventListener("click", () => { quantidade.stepUp(); atualizar(); });
 
-      observador.disconnect();
-      aoEntrar();
-    });
-  }, { threshold: 0, rootMargin: margem || "0px 0px -18% 0px" });
-
-  observador.observe(elemento);
-}
-
-/* ---------- Níveis: caem e batem no lugar ----------
-   O CSS tem a queda inteira; aqui só marcamos o momento de começar. O atraso
-   de cada card vem do --atraso no HTML, o que mantém o escalonamento junto da
-   cor, num lugar só. */
-(function animarNiveis() {
-  const cards = Array.from(document.querySelectorAll(".nivel"));
-  if (!cards.length) return;
-
-  if (MENOS_MOVIMENTO) {
-    cards.forEach((card) => { card.style.opacity = "1"; });
-    return;
-  }
-
-  /* Quando a queda termina, o card troca de estado: sai de "visivel"
-     (animação rodando) para "pousado" (parado, no lugar). A troca existe
-     porque uma animação com fill-mode "forwards" congela o transform e
-     deixaria o :hover sem efeito pelo resto da página. */
-  cards.forEach((card) => {
-    card.addEventListener("animationend", (evento) => {
-      if (evento.animationName !== "nivel-cair") return;
-
-      // pousado ANTES de tirar visivel: invertido, o card pisca em opacity 0
-      card.dataset.pousado = "true";
-      delete card.dataset.visivel;
-    });
-  });
-
-  /* Observa o primeiro card e solta os três juntos: observar um a um faria a
-     sequência recomeçar no meio da rolagem, e o escalonamento sumiria. */
-  aoAparecer(cards[0], () => {
-    cards.forEach((card) => { card.dataset.visivel = "true"; });
-  }, "0px 0px -22% 0px");
-})();
-
-/* ---------- Selo do indicado: o anel carrega enquanto o valor sobe ----------
-   O anel fecha a volta inteira enquanto o número vai de 1 até BU.selo.ate.
-   O gesto é de "carregando", não de "N% de uma barra" — por isso o anel
-   chega a 100% mesmo quando o número para em outro lugar. */
-(function animarSelo() {
-  const selo = document.getElementById("selo-desconto");
-  const valor = document.getElementById("selo-valor");
-  if (!selo || !valor) return;
-
-  const { ate, prefixo, sufixo } = BU.selo;
-  const DURACAO = 1400;
-
-  const pintar = (proporcao) => {
-    const numero = Math.max(1, Math.round(proporcao * ate));
-
-    selo.style.setProperty("--p", String(proporcao * 100));
-    valor.textContent = prefixo + numero + sufixo;
-  };
-
-  if (MENOS_MOVIMENTO) {
-    pintar(1);
-    return;
-  }
-
-  aoAparecer(selo, () => {
-    const inicio = performance.now();
-
-    const quadro = (agora) => {
-      const t = Math.min((agora - inicio) / DURACAO, 1);
-
-      // desacelera no fim, para o número "assentar" em vez de estancar
-      pintar(1 - Math.pow(1 - t, 3));
-
-      if (t < 1) requestAnimationFrame(quadro);
-    };
-
-    requestAnimationFrame(quadro);
-  });
+  /* o navegador pode restaurar os campos ao voltar para a página */
+  atualizar();
 })();
