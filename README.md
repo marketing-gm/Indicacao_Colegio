@@ -7,6 +7,8 @@ aparecem na **mesma linha** da aba `INDICAÇÕES` da planilha de leads, com
 Regra de 2027: cada novo aluno com **matrícula efetivada e pagamento
 confirmado** gera **R$ 300 de crédito** para quem indicou, usado só como desconto
 em mensalidades. Pais e responsáveis participam, mesmo sem filho matriculado.
+Quem é indicado recebe uma **bolsa especial** (a página não informa percentual
+nem valor; as condições são explicadas no atendimento).
 
 Nasceu como irmã da `indicaçõesCPPEM`: o formulário e o envio continuam os
 mesmos, mas os textos, as seções e o simulador são só desta página.

@@ -177,6 +177,7 @@
     .hero h1{margin:0;color:#fff;font:400 clamp(2.25rem,4.6vw,3.5rem)/1.06 var(--font-title);letter-spacing:.01em}
     .hero h1 .gold{color:var(--gold-300);background:linear-gradient(90deg,var(--gold-300),var(--gold),var(--gold-300));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     .hero p.lead{margin:1.25rem 0 0;max-width:46ch;color:rgb(220 235 255 / .9);font-size:clamp(1rem,2.2vw,1.125rem);line-height:1.7}
+    .hero p.lead strong{color:var(--gold-300)}
     .hero-proof{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
     .chip{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border:1px solid rgb(255 255 255 / .25);border-radius:999px;background:rgb(255 255 255 / .1);color:#fff;font:700 .75rem/1.2 var(--font-ui);backdrop-filter:blur(4px)}
     .chip svg{color:var(--gold-300)}
@@ -238,6 +239,12 @@
     .conta li{padding:1.1rem .75rem;border-radius:1.25rem;text-align:center;color:#fff;background:linear-gradient(180deg,var(--navy),var(--navy-950));box-shadow:0 18px 36px -24px rgb(6 22 58 / .8)}
     .conta span{display:block;color:rgb(220 235 255 / .85);font:700 .75rem/1.3 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
     .conta strong{display:block;margin-top:.45rem;color:var(--gold-300);font:400 clamp(1.45rem,4.5vw,2.4rem)/1.1 var(--font-title);white-space:nowrap}
+
+    /* faixa dourada: o que a família indicada ganha */
+    .bolsa{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.1rem;margin-top:1rem;padding:1.25rem 1.4rem;border-radius:1.25rem;color:var(--navy-950);background:linear-gradient(135deg,var(--gold-300),var(--gold) 55%,var(--gold-600));box-shadow:0 20px 40px -26px rgb(217 154 11 / .9)}
+    .bolsa svg{width:40px;height:40px}
+    .bolsa strong{display:block;font:400 clamp(1.2rem,4vw,1.6rem)/1.2 var(--font-title);letter-spacing:.01em}
+    .bolsa p{margin-top:.35rem;font-size:.95rem;line-height:1.55}
 
     .regras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
     .regra{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.9rem;align-content:start;padding:1.25rem;border-radius:1.25rem;background:#fff;box-shadow:0 0 0 1px var(--blue-100),0 18px 44px -30px rgb(16 48 122 / .55)}
@@ -426,7 +433,8 @@
           <h1>Indique uma família.<br /><span class="gold">Ganhe R$&nbsp;300 de&nbsp;desconto.</span></h1>
           <p class="lead">
             A cada novo aluno que se matricular pela sua indicação, você ganha
-            R$&nbsp;300 para descontar das mensalidades.
+            R$&nbsp;300 para descontar das mensalidades. <strong>E quem você indicar
+            recebe uma bolsa especial.</strong>
           </p>
 
           <div class="hero-proof">
@@ -538,6 +546,14 @@
           <li><span>2 matrículas</span><strong>R$&nbsp;600</strong></li>
           <li><span>5 matrículas</span><strong>R$&nbsp;1.500</strong></li>
         </ul>
+
+        <div class="bolsa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>
+          <div>
+            <strong>Quem você indicar recebe uma bolsa especial</strong>
+            <p>A família indicada também sai ganhando. Nossa equipe explica as condições no atendimento.</p>
+          </div>
+        </div>
 
         <div class="regras">
           <div class="regra">
@@ -665,6 +681,10 @@
           <details>
             <summary>Onde eu indico uma família?</summary>
             <p>Aqui mesmo, no <a href="#cartao-form">formulário de indicação</a>.</p>
+          </details>
+          <details>
+            <summary>Quem eu indicar também ganha alguma coisa?</summary>
+            <p>Sim. A pessoa indicada recebe uma bolsa especial. Nossa equipe explica as condições no atendimento.</p>
           </details>
           <details>
             <summary>Recebo R$&nbsp;300 em dinheiro?</summary>
